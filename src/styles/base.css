@@ -119,3 +119,6 @@ h1 { margin: 0; font-size: 1.8rem; }
 .grp-h span { margin-left: auto; font-weight: 700; }
 .grp-h small { color: var(--muted); font-weight: 400; }
 .grp ul { margin: .2rem 0 0; padding-left: 1.2rem; font-size: .95rem; }
+
+.todo { display: flex; gap: .6rem; align-items: flex-start; min-height: 2.6rem; padding: .3rem 0; }
+.todo input { width: 1.6rem; height: 1.6rem; flex: none; margin-top: .1rem; }

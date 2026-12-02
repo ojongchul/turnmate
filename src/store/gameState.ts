@@ -16,6 +16,7 @@ export interface GameState {
   flipped: boolean;
   used: Record<UsedKey, boolean>;
   checkupSeen: boolean;
+  startChecks: string[];
   names: [string, string];
   settings: {
     rotate: boolean;
@@ -37,6 +38,7 @@ export const initialState = (): GameState => ({
   flipped: false,
   used: { energy: false, supporter: false, retreat: false },
   checkupSeen: false,
+  startChecks: [],
   names: ['플레이어 A', '플레이어 B'],
   settings: {
     rotate: true,
