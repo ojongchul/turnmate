@@ -1,0 +1,4 @@
+{
+  "full": { "label": "풀덱", "deck": 60, "hand": 7, "prizes": 6, "bench": 5, "verified": true },
+  "half": { "label": "하프덱", "deck": 30, "hand": 7, "prizes": 3, "bench": 5, "verified": false }
+}

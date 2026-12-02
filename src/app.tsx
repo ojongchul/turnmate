@@ -1,0 +1,38 @@
+import { useEffect, useState } from 'preact/hooks';
+import { useGame } from './store/gameState';
+import { GameScreen } from './components/GameScreen';
+import { StartScreen } from './components/StartScreen';
+import { DetailSheet } from './components/DetailSheet';
+import { Settings } from './components/Settings';
+import { setWakeLock } from './lib/device';
+
+export function App() {
+  const s = useGame();
+  const [guide, setGuide] = useState<string | null>(null);
+  const [settings, setSettings] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = s.settings.theme;
+    document.documentElement.dataset.font = s.settings.fontSize;
+  }, [s.settings.theme, s.settings.fontSize]);
+
+  useEffect(() => {
+    if (!s.settings.wakeLock) return void setWakeLock(false);
+    setWakeLock(true);
+    const onVis = () => document.visibilityState === 'visible' && setWakeLock(true);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [s.settings.wakeLock]);
+
+  return (
+    <div class={`app ${s.flipped ? 'flipped' : ''}`}>
+      {s.started ? (
+        <GameScreen s={s} onGuide={setGuide} onSettings={() => setSettings(true)} />
+      ) : (
+        <StartScreen s={s} onGuide={setGuide} onSettings={() => setSettings(true)} />
+      )}
+      {guide && <DetailSheet id={guide} deckMode={s.deckMode} onClose={() => setGuide(null)} />}
+      {settings && <Settings s={s} onClose={() => setSettings(false)} />}
+    </div>
+  );
+}
