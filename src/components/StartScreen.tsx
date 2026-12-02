@@ -34,7 +34,7 @@ export function StartScreen(props: { s: GameState; onGuide: (id: string) => void
       <p class="stats">
         시작 패 {p.hand}장 · 사이드 {p.prizes}장 · 동명 카드 {p.sameName}장까지 · 벤치 최대 {p.bench}
       </p>
-      {!p.verified && <p class="badge">비공식 기준 · 하프덱 상세 규칙은 추후 보충 예정</p>}
+      {p.unofficial.length > 0 && <p class="badge">비공식 기준: {p.unofficial.join(', ')}</p>}
       {p.tips.length > 0 && (
         <ul class="tips">
           {p.tips.map((t) => (

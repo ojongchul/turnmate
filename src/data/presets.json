@@ -1,8 +1,31 @@
 {
-  "full": { "label": "풀덱", "deck": 60, "hand": 7, "prizes": 6, "bench": 5, "sameName": 4, "verified": true, "tips": [] },
+  "full": {
+    "label": "풀덱",
+    "deck": 60,
+    "hand": 7,
+    "prizes": 6,
+    "bench": 5,
+    "sameName": 4,
+    "verified": true,
+    "tips": [],
+    "unofficial": []
+  },
   "half": {
-    "label": "하프덱", "deck": 30, "hand": 7, "prizes": 3, "bench": 5, "sameName": 2, "verified": false,
-    "note": "덱 30장·동명 2장·사이드 3장은 note.com/healthy_poke 기준. 시작 패·벤치는 일반 규칙과 동일하다고 가정",
-    "tips": ["덱이 빨리 줄어듭니다 — 덱 소진(패배)에 주의", "기본 포켓몬 5장 이상 권장 (멀리건 방지)", "서포트 '박사의 연구'처럼 많이 뽑는 카드는 빼는 것을 권장"]
+    "label": "하프덱",
+    "deck": 30,
+    "hand": 7,
+    "prizes": 3,
+    "bench": 5,
+    "sameName": 2,
+    "verified": true,
+    "note": "30장 덱·사이드 3장은 공식 Advanced Rulebook Ver.3.4에 근거. 동명 2장은 비공식 글(note.com/healthy_poke) 기준",
+    "tips": [
+      "덱이 빨리 줄어듭니다 — 덱 소진(패배)에 주의",
+      "기본 포켓몬 5장 이상 권장 (멀리건 방지)",
+      "서포트 '박사의 연구'처럼 많이 뽑는 카드는 빼는 것을 권장"
+    ],
+    "unofficial": [
+      "동명 카드 2장 제한(룰북에 하프덱 전용 규정 없음)"
+    ]
   }
 }
