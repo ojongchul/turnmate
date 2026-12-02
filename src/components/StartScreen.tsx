@@ -3,7 +3,7 @@ import presets from '../data/presets.json';
 import { setState, startGame } from '../store/gameState';
 import type { DeckMode, GameState } from '../store/gameState';
 
-export function StartScreen(props: { s: GameState; onGuide: (id: string) => void; onSettings: () => void }) {
+export function StartScreen(props: { s: GameState; onGuide: (id: string) => void; onDeck: (m: DeckMode) => void; onSettings: () => void }) {
   const { s } = props;
   const [mode, setMode] = useState<DeckMode>(s.deckMode);
   const [first, setFirst] = useState<0 | 1>(0);
@@ -56,6 +56,9 @@ export function StartScreen(props: { s: GameState; onGuide: (id: string) => void
         🪙 동전 던지기 {coin && `→ ${coin}`}
       </button>
 
+      <button class="btn ghost" onClick={() => props.onDeck(mode)}>
+        🃏 덱 구성 가이드 ({p.label})
+      </button>
       <div class="links">
         <button class="btn ghost" onClick={() => props.onGuide('setup')}>
           게임 준비 방법

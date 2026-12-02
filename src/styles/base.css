@@ -110,3 +110,12 @@ h1 { margin: 0; font-size: 1.8rem; }
 }
 
 .tips { margin: 0; padding-left: 1.2rem; font-size: .9rem; color: var(--muted); }
+
+.bar { display: flex; height: 2.2rem; border-radius: .6rem; overflow: hidden; margin: .3rem 0 .6rem; }
+.bar div { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+.grp { margin-top: .4rem; }
+.grp-h { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.grp-h i { width: .9rem; height: .9rem; border-radius: 50%; display: inline-block; }
+.grp-h span { margin-left: auto; font-weight: 700; }
+.grp-h small { color: var(--muted); font-weight: 400; }
+.grp ul { margin: .2rem 0 0; padding-left: 1.2rem; font-size: .95rem; }

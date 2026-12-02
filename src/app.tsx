@@ -4,12 +4,15 @@ import { GameScreen } from './components/GameScreen';
 import { StartScreen } from './components/StartScreen';
 import { DetailSheet } from './components/DetailSheet';
 import { Settings } from './components/Settings';
+import { DeckGuide } from './components/DeckGuide';
+import type { DeckMode } from './store/gameState';
 import { setWakeLock } from './lib/device';
 
 export function App() {
   const s = useGame();
   const [guide, setGuide] = useState<string | null>(null);
   const [settings, setSettings] = useState(false);
+  const [deck, setDeck] = useState<DeckMode | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = s.settings.theme;
@@ -29,9 +32,10 @@ export function App() {
       {s.started ? (
         <GameScreen s={s} onGuide={setGuide} onSettings={() => setSettings(true)} />
       ) : (
-        <StartScreen s={s} onGuide={setGuide} onSettings={() => setSettings(true)} />
+        <StartScreen s={s} onGuide={setGuide} onDeck={setDeck} onSettings={() => setSettings(true)} />
       )}
       {guide && <DetailSheet id={guide} deckMode={s.deckMode} onClose={() => setGuide(null)} />}
+      {deck && <DeckGuide mode={deck} onClose={() => setDeck(null)} />}
       {settings && <Settings s={s} onClose={() => setSettings(false)} />}
     </div>
   );
