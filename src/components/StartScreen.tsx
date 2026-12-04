@@ -62,6 +62,9 @@ export function StartScreen(props: { s: GameState; onGuide: (id: string) => void
       <button class="btn ghost" onClick={() => props.onDeck(mode)}>
         🃏 덱 구성 가이드 ({p.label})
       </button>
+      <a class="btn ghost linkbtn" href={`${import.meta.env.BASE_URL}print/turnmate-half-deck-a4.pdf`} target="_blank" rel="noopener">
+        🖨 인쇄용 하프덱 구성 시트 (A4 PDF)
+      </a>
       <div class="links">
         <button class="btn ghost" onClick={() => props.onGuide('setup')}>
           게임 준비 방법

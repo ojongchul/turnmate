@@ -122,3 +122,5 @@ h1 { margin: 0; font-size: 1.8rem; }
 
 .todo { display: flex; gap: .6rem; align-items: flex-start; min-height: 2.6rem; padding: .3rem 0; }
 .todo input { width: 1.6rem; height: 1.6rem; flex: none; margin-top: .1rem; }
+
+.linkbtn { display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; text-align: center; }
